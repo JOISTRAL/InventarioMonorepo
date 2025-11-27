@@ -1,0 +1,9 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,      // ← ignora chequeos en node_modules
+    "types": []                // ← evita que pida @types/jest
+  },
+  "exclude": ["node_modules"]  // ← no analices TS de node_modules
+}

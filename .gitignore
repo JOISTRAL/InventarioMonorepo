@@ -1,0 +1,82 @@
+# === Node / Monorepo básico ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Si usas turborepo / nx / cache de herramientas
+.turbo/
+.cache/
+.nx/
+
+# === Builds generales ===
+dist/
+build/
+out/
+coverage/
+.tmp/
+
+# === Vite / React / Web ===
+*.log
+*.log.*
+*.cache
+.vite/
+.vite-inspect/
+
+# === Next.js (por si algún día lo usas) ===
+.next/
+.next-turbo/
+out/
+
+# === Expo / React Native ===
+.expo/
+.expo-shared/
+web-build/
+*.expo-dev-tools
+# Android
+android/app/build/
+android/.gradle/
+android/.idea/
+android/local.properties
+android/.cxx/
+# iOS
+ios/build/
+ios/Pods/
+ios/*.xccheckout
+ios/*.xcworkspace
+ios/*/xcuserdata/
+ios/*/DerivedData/
+ios/*/build/
+
+# === TypeScript ===
+*.tsbuildinfo
+
+# === Env / credenciales (muy importante) ===
+.env
+.env.*
+!.env.example
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# === SO (Windows / macOS) ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Otros posibles ===
+# Archivos temporales
+*.tmp
+*.temp
+
+# Prisma (artefactos generados)
+prisma/migrations/*/steps.json
+prisma/migrations/*/migration.sql
+# (OJO: normalmente SÍ quieres versionar la carpeta prisma/migrations completa.
+# Si ya la estás usando, puedes borrar este bloque y dejar que se suba.)

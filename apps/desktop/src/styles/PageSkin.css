@@ -1,0 +1,858 @@
+/* =========================================================
+   PageSkin.css — capa visual namescapeada (.ps)
+   ========================================================= */
+
+/* ---------- Tokens / raíz ---------- */
+.ps {
+  --ps-gap: 12px;
+  --radius: 16px;
+  --panel: #121621;
+  --panel-2: #0f1320;
+  --text: #eef1f7;
+  --muted: #8e95a9;
+  --primary: #6aa2ff;
+  --ok: #3ecf8e;
+  --danger: #ff5d5d;
+  --divider: rgba(255,255,255,.07);
+  --border: 1px solid rgba(255,255,255,.08);
+  --shadow-1: 0 12px 30px rgba(0,0,0,.35);
+  --ring: 0 0 0 3px rgba(106,162,255,.28);
+  --color-scheme: dark;
+}
+
+/* ---------- Titular ---------- */
+.ps .title{
+  margin:0 0 10px;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height:1.06;
+  letter-spacing:-.02em;
+  border-bottom:1px solid color-mix(in oklab, var(--primary), #000 40%);
+  padding-bottom:6px;
+  text-shadow: 0 6px 24px rgba(0,0,0,.35);
+}
+
+/* ---------- Botón píldora ---------- */
+.ps .shell__pill{
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary), #000 8%),
+    var(--primary)
+  );
+  color:#fff;
+  border:1px solid color-mix(in oklab, var(--primary), #000 24%);
+  border-radius: 999px;
+  height: 40px;
+  padding: 0 16px;
+  font-weight: 800;
+  box-shadow: 0 14px 38px rgba(106,162,255,.28);
+}
+.ps .shell__pill:hover{ filter:brightness(1.05); box-shadow: 0 16px 42px rgba(106,162,255,.34); }
+.ps .shell__pill:active{ transform: translateY(1px); }
+
+/* ---------- Layout vertical de página ---------- */
+.ps .stack { display:grid; gap: var(--ps-gap); }
+
+/* ---------- Panel base + variantes ---------- */
+.ps .panel{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--panel), #000 6%), var(--panel) 60%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 16px;
+  border: var(--border);
+}
+.ps .panel h3{ margin:0 0 10px; font-size:18px; letter-spacing:-.01em; }
+
+/* hero: cabecera + KPIs */
+.ps .panel--hero{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--panel), #fff 2%), var(--panel) 80%);
+}
+/* form */
+.ps .panel--form{
+  background: color-mix(in oklab, var(--panel), #000 2%);
+}
+/* toolbar */
+.ps .panel--toolbar{
+  background: color-mix(in oklab, var(--panel), #000 2%);
+  box-shadow: none;
+  min-height: 56px;
+  padding: 10px 12px;
+  display:flex; align-items:center; gap:10px;
+  border-radius: var(--radius);
+}
+/* tabla */
+.ps .panel--table{
+  background: color-mix(in oklab, var(--panel), #000 2%);
+  padding: 0;
+  margin-bottom: 0;
+}
+
+/* ---------- KPIs ---------- */
+.ps .kpis{
+  display:grid; gap: var(--ps-gap);
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+@media (min-width:1100px){ .ps .kpis{ grid-template-columns: repeat(4,1fr); } }
+@media (max-width:720px){  .ps .kpis{ grid-template-columns: 1fr; } }
+
+.ps .kpi{
+  position:relative; overflow:hidden;
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-1);
+  display:grid; align-content:center; gap:6px;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .06s ease;
+}
+.ps .kpi:hover{
+  box-shadow: 0 18px 60px rgba(0,0,0,.5);
+  border-color: color-mix(in oklab, var(--panel), #fff 6%);
+}
+.ps .kpi:active{ transform: translateY(1px); }
+.ps .kpi-label{ color: var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+.ps .kpi-value{ font-size: clamp(24px, 4vw, 36px); font-weight:900; letter-spacing:-.02em; line-height:1.1; }
+.ps .kpi-sub{ color: var(--muted); font-size:13px; }
+
+.ps .kpi-blue{   border-color: color-mix(in oklab, var(--primary), transparent 35%); }
+.ps .kpi-green{  border-color: color-mix(in oklab, var(--ok), transparent 35%); }
+.ps .kpi-orange{ border-color: color-mix(in oklab, #ff9d3c, transparent 35%); }
+.ps .kpi-gray{   border-color: color-mix(in oklab, #9aa3b2, transparent 45%); }
+.ps .kpi-blue::before,
+.ps .kpi-green::before,
+.ps .kpi-orange::before,
+.ps .kpi-gray::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:6px;
+}
+.ps .kpi-blue::before{   background: var(--primary); }
+.ps .kpi-green::before{  background: var(--ok); }
+.ps .kpi-orange::before{ background: #ff9d3c; }
+.ps .kpi-gray::before{   background: #9aa3b2; }
+
+/* ---------- Toolbar / filtros ---------- */
+.ps .page-toolbar{
+  display:flex; align-items:center; gap:10px;
+  min-height:56px; padding:10px 12px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.ps .page-toolbar .input{ min-width:220px; }
+.ps .page-toolbar .select{ min-width:180px; height:40px; }
+
+.ps .chip{
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius: 999px; padding:6px 10px;
+  background: var(--panel-2); color: var(--muted);
+  border: var(--border);
+  font-size:13px;
+}
+
+/* ---------- Formularios ---------- */
+.ps .form-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr auto; /* usuario / password / rol / botón */
+  gap:12px; align-items:end;
+}
+@media (max-width:980px){
+  .ps .form-grid{ grid-template-columns:1fr 1fr; }
+  .ps .form-grid > .btn{ grid-column:1 / -1; }
+}
+.ps .field{ display:grid; gap:6px; }
+.ps .field-label{ font-size:12px; color: var(--muted); letter-spacing:.02em; }
+.ps .field-hint{ font-size:12px; color: var(--muted); }
+
+/* inputs/selects base */
+.ps .input, .ps .select, .ps .textarea{
+  width:100%; height:40px; padding:8px 12px;
+  border-radius:12px; border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.03);
+  color: var(--text); outline:none;
+  transition: box-shadow .18s ease, border-color .18s ease, background .18s ease, transform .06s ease;
+}
+.ps .input:hover, .ps .select:hover{ background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.2); }
+.ps .input:focus, .ps .select:focus, .ps .textarea:focus{ box-shadow: var(--ring); border-color: rgba(106,162,255,.55); }
+.ps .input.--lg, .ps .select.--lg{ height:44px; }
+
+/* input con icono a la izquierda */
+.ps .input-wrap{ position:relative; display:grid; align-items:center; }
+.ps .input-wrap .icon{
+  position:absolute; inset:0 auto 0 10px;
+  display:inline-grid; place-items:center;
+  color: color-mix(in oklab, var(--muted), #fff 8%);
+  opacity:.9; pointer-events:none;
+}
+.ps .input.icon-left{ padding-left:36px; }
+
+/* select con flecha */
+.ps .select{
+  appearance: none;
+  background-image:
+    linear-gradient(180deg, transparent, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6.25 7.5L10 11.25L13.75 7.5' stroke='%2399A0AE' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 10px center, right 10px center;
+  padding-right: 40px;
+}
+
+.ps .select option,
+.ps .select optgroup {
+  background: #0f1320;                  /* fondo del popup */
+  color: #e5e7eb;                       /* texto */
+}
+
+/* En algunos Chromium el popup toma el color del propio select al focus */
+.ps .select:focus {
+  background: color-mix(in oklab, var(--panel), #fff 3%);
+}
+
+/* Flecha ya personalizada; ocultar la nativa en navegadores que la muestren */
+.ps .select::-ms-expand { display: none; }  /* IE/Edge antiguo */
+
+/* botones */
+.ps .btn{ height:44px; border-radius:14px; font-weight:800; }
+.ps .btn-primary{ background: var(--primary); color:#fff; }
+.ps .btn-primary:hover{ filter:brightness(1.05); }
+.ps .btn-outline{ background: transparent; color: var(--text); border:1px solid rgba(255,255,255,.14); }
+.ps .btn-outline:hover{ border-color: var(--primary); box-shadow: var(--ring); }
+
+/* ---------- Tabla ---------- */
+.ps .panel--table .table-wrap{
+  display:grid; grid-template-rows:auto 1fr auto; gap:10px;
+  min-height: clamp(360px, 73vh, 560px);
+  border-radius: inherit;
+  background: transparent;
+  border: none;
+}
+.ps .table-scroller{ overflow:auto; padding:6px 6px 8px 6px; }
+
+.ps .table{
+  width:100%; border-collapse:separate; border-spacing:0;
+  font-size:15px; background: var(--panel);
+}
+.ps .table th, .ps .table td{
+  padding:12px 14px; text-align:left; border-bottom:1px solid var(--divider);
+}
+.ps .table thead th{
+  font-weight:800; color: var(--muted);
+  background: color-mix(in oklab, var(--panel), #fff 5%);
+  position: sticky; top:0; z-index:1; backdrop-filter: blur(2px);
+}
+.ps .table tbody tr:hover{ background: color-mix(in oklab, var(--panel), #fff 4%); }
+.ps .table tbody tr:nth-child(2n){ background: color-mix(in oklab, var(--panel), #000 2%); }
+
+/* acciones de fila */
+.ps .icon-btn{
+  width:34px; height:34px; display:inline-grid; place-items:center;
+  border-radius:10px; border: var(--border);
+  background: var(--panel-2); color: var(--text);
+  transition: background .15s ease, border-color .15s ease, transform .06s ease;
+}
+.ps .icon-btn:hover{ background: color-mix(in oklab, var(--panel), #fff 4%); border-color: rgba(255,255,255,.14); }
+.ps .icon-btn:active{ transform: translateY(1px); }
+.ps .icon-btn.danger{ color:#ff9a9a; border-color: color-mix(in oklab, var(--danger), transparent 60%); }
+
+/* ---------- Badges ---------- */
+.ps .role-badge{
+  display:inline-block; padding:4px 10px; border-radius:999px;
+  font-size:12px; font-weight:800; letter-spacing:.02em;
+  border: var(--border);
+  background: var(--panel-2); color: var(--text);
+}
+.ps .role-badge.--admin{
+  background: color-mix(in oklab, var(--danger), transparent 78%);
+  color:#ffb3b3; border-color: color-mix(in oklab, var(--danger), transparent 60%);
+}
+.ps .role-badge.--operador{
+  background: color-mix(in oklab, var(--primary), transparent 80%);
+  color:#cfe0ff; border-color: color-mix(in oklab, var(--primary), transparent 60%);
+}
+
+/* ---------- Switch ---------- */
+.ps .switch{
+  --h: 24px; --w: 44px;
+  inline-size: var(--w); block-size: var(--h);
+  background: rgba(255,255,255,.14);
+  border-radius: 999px; position: relative; cursor: pointer;
+  border: var(--border);
+  transition: background .15s ease;
+}
+.ps .switch::after{
+  content:""; position:absolute; inset:2px;
+  block-size: calc(var(--h) - 4px); inline-size: calc(var(--h) - 4px);
+  background:#fff; border-radius:999px; transition: transform .2s ease;
+}
+.ps .switch[aria-checked="true"]{ background: var(--primary); }
+.ps .switch[aria-checked="true"]::after{ transform: translateX(calc(var(--w) - var(--h))); }
+
+/* ---------- Paginador + utilidades ---------- */
+.ps .pager{ display:flex; justify-content:center; align-items:center; gap:12px; padding:10px; }
+.ps .pager .btn-ghost{ min-width:110px; }
+
+.ps .muted{ color: var(--muted); font-size:14px; }
+.ps .text-right{ text-align:right; }
+.ps .text-center{ text-align:center; }
+.ps .row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+/* --- Fix: forzar que el formulario de creación use grid y no el .form global --- */
+.ps form.form-grid{
+  display: grid !important;              /* vence al .form global */
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+/* Evitar que los hijos “rompan” la columna del grid por min-content */
+.ps form.form-grid > * { min-width: 0; }
+.ps .field { min-width: 0; }
+
+/* Asegurar que los inputs/selecs calculen tamaño correctamente */
+.ps .input, .ps .select, .ps .textarea { box-sizing: border-box; width: 100%; }
+
+/* La envoltura con icono también debe respetar el ancho de columna */
+.ps .input-wrap { width: 100%; }
+
+/* Icono flotante coherente con tu skin */
+.ps .kpi-ico{
+  position:absolute; right:12px; top:10px;
+  opacity:.8; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+}
+.ps .kpi-ico svg{ width:22px; height:22px; display:block; }
+.ps .kpi-ico.-ok{ opacity:.92; filter: drop-shadow(0 10px 24px rgba(62,207,142,.26)); }
+
+/* Micro-meter para KPIs (barra fina dentro de la tarjeta) */
+.ps .kpi .kpi-meter{
+  position:relative; margin-top:6px; height:6px; border-radius:999px;
+  background: color-mix(in oklab, var(--panel, #121621), #fff 4%);
+  border: 1px solid color-mix(in oklab, var(--panel, #121621), #fff 8%);
+  overflow:hidden;
+}
+.ps .kpi .kpi-meter > span{
+  display:block; height:100%;
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--ok, #3ecf8e), #fff 4%),
+    var(--ok, #3ecf8e));
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--ok, #3ecf8e), transparent 72%);
+  border-right: 1px solid color-mix(in oklab, var(--ok, #3ecf8e), #000 22%);
+  transition: width .25s ease;
+}
+
+/* Suavizado extra al hover (respetando tu transición base) */
+.ps .kpi:hover .kpi-meter > span{ filter: brightness(1.03); }
+
+/* Botón de “ojo” dentro del input */
+.ps .addon-right{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  display:inline-grid; place-items:center;
+  width:32px; height:32px; border-radius:10px;
+  border:1px solid var(--input-bd, rgba(255,255,255,.14));
+  background: color-mix(in oklab, var(--panel, #121621), #fff 3%);
+  color: var(--muted, #8e95a9);
+  transition: background .15s ease, border-color .15s ease, transform .06s ease;
+}
+.ps .addon-right:hover{
+  background: color-mix(in oklab, var(--panel), #fff 6%);
+  border-color: var(--input-bd-focus, rgba(106,162,255,.55));
+}
+.ps .addon-right:active{ transform: translateY(calc(-50% + 1px)); }
+
+/* Select con icono a la izquierda (igual comportamiento que input-wrap) */
+.ps .select-wrap{ position:relative; }
+.ps .select-wrap .icon{
+  position:absolute; inset-inline-start:12px; inset-block-start:50%; translate:0 -50%;
+  opacity:.85; pointer-events:none;
+}
+.ps .select.icon-left{ padding-inline-start:38px; }
+
+/* Coherencia con el panel de formulario */
+.ps .panel--form{
+  background: color-mix(in oklab, var(--panel, #121621), #000 2%);
+  border: var(--border, 1px solid rgba(255,255,255,.08));
+  box-shadow: var(--shadow-1, 0 12px 30px rgba(0,0,0,.35));
+}
+
+/* padding extra cuando hay botón a la derecha dentro del input */
+.ps .input.with-addon-right { padding-right: 44px; }
+
+/* asegúrate de que el botón quede por encima y clickeable */
+.ps .addon-right{ z-index: 1; right: 8px; }
+
+/* ===== Tabla “fluida”: sin altura mínima predefinida ===== */
+.ps .table-wrap.--auto { 
+  min-height: auto;         /* anula el clamp anterior */
+  background: transparent;  /* evita “doble tarjeta” si ya estás en un .panel */
+  border: none;             /* el marco ya lo da el .panel */
+  border-radius: 0; 
+}
+
+/* El scroller en modo auto sólo maneja overflow horizontal (ej. minWidth de columnas) */
+.ps .table-scroller.--auto {
+  overflow-x: auto;
+  overflow-y: hidden;       /* deja que la página haga el scroll vertical */
+  padding: 0;               /* la tabla controla su propio padding */
+}
+
+/* Cabecera de la tabla sigue sticky y con el look del skin */
+.ps .table-wrap.--auto .table-head {
+  padding: 6px 0 10px 0;    /* más sutil al no haber marco propio */
+  border-bottom: 1px solid var(--divider, rgba(255,255,255,.07));
+}
+
+/* ===== Mejoras visuales de tabla ===== */
+
+/* Densidades */
+.ps .table.--cozy    { --row-py: 12px; }
+.ps .table.--comfy   { --row-py: 8px;  }
+.ps .table tr > *    { padding-block: var(--row-py, 12px); }
+
+/* Encabezados con ícono “orden” (decorativo) */
+.ps .th-wrap{ display:inline-flex; gap:6px; align-items:center; }
+
+/* Celda de usuario con avatar + truncado elegante */
+.ps .cell-user{ display:flex; align-items:center; gap:10px; min-width:0; }
+.ps .cell-user .avatar{
+  width:30px; height:30px; border-radius:999px; display:inline-grid; place-items:center;
+  font-weight:800; font-size:12px; letter-spacing:.02em; flex:0 0 auto; color:#fff;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--primary,#6aa2ff), #000 8%), var(--primary,#6aa2ff));
+  box-shadow: 0 6px 16px rgba(106,162,255,.28);
+}
+.ps .cell-user .user-text{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; letter-spacing:-.01em;
+}
+
+/* Celda activo con punto de estado */
+.ps .cell-active{ display:flex; align-items:center; gap:10px; }
+.ps .status-dot{ width:10px; height:10px; border-radius:999px; display:inline-block; }
+.ps .status-dot.--ok{ background: color-mix(in oklab, var(--ok,#3ecf8e), transparent 0%); box-shadow:0 0 0 3px color-mix(in oklab, var(--ok), transparent 85%); }
+.ps .status-dot.--off{ background: #777; box-shadow:none; }
+
+/* Fecha con icono */
+.ps .cell-date{ display:inline-flex; align-items:center; gap:8px; }
+
+/* Chip activo (para filtros rápidos) */
+.ps .chip.is-active{
+  border-color: var(--primary,#6aa2ff);
+  color:#dbeafe;
+  box-shadow: 0 0 0 3px rgba(106,162,255,.18) inset;
+}
+
+/* Contenedor de filtros del listado con más separación */
+.ps .filters-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap: 14px;                 /* más separación entre “Todos / ADMIN / OPERADOR” */
+  margin: 10px 10px 0 10px;  /* igual al inline style que usabas */
+}
+
+/* Opcional: chips un pelín más “clicables” en ese header */
+.ps .filters-row .chip{
+  padding: 7px 12px;
+}
+
+/* ===========================
+   ALERT (banner inline) .ps
+   =========================== */
+.ps .alert{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:start;
+  gap:10px;
+  padding:12px 14px;
+  margin:8px 0;
+  border-radius:14px;
+  background: color-mix(in oklab, var(--panel, #121621), #000 6%);
+  border: 1px solid var(--bd, rgba(255,255,255,.10));
+  box-shadow: var(--shadow-1, 0 12px 30px rgba(0,0,0,.35));
+  color: var(--text, #eef1f7);
+}
+
+.ps .alert.--compact{ padding:8px 10px; border-radius:12px; }
+
+.ps .alert .ico{
+  inline-size:22px; block-size:22px;
+  display:inline-grid; place-items:center;
+  margin-top:2px; color: currentColor;
+}
+
+.ps .alert .body{ min-width:0; }
+.ps .alert .title{ font-weight:800; letter-spacing:-.01em; margin:0 0 2px; }
+.ps .alert .msg{
+  font-size:14px; color: var(--muted, #9aa3b2);
+  overflow:hidden; text-overflow:ellipsis;
+}
+
+/* botón cerrar */
+.ps .alert .close{
+  inline-size:28px; block-size:28px;
+  border-radius:8px;
+  border:1px solid var(--bd, rgba(255,255,255,.10));
+  background: color-mix(in oklab, var(--panel), #fff 2%);
+  color: var(--muted, #9aa3b2);
+  display:inline-grid; place-items:center;
+  transition: background .15s ease, border-color .15s ease, transform .06s ease;
+}
+.ps .alert .close:hover{
+  background: color-mix(in oklab, var(--panel), #fff 4%);
+  border-color: color-mix(in oklab, var(--bd), #fff 20%);
+}
+.ps .alert .close:active{ transform: translateY(1px); }
+
+/* Variantes (borde/tono sutil) */
+.ps .alert.--ok{
+  border-color: color-mix(in oklab, var(--ok, #3ecf8e), transparent 60%);
+  box-shadow: 0 12px 30px color-mix(in oklab, var(--ok, #3ecf8e), transparent 90%), var(--shadow-1, 0 12px 30px rgba(0,0,0,.35));
+}
+.ps .alert.--info{
+  border-color: color-mix(in oklab, var(--primary, #6aa2ff), transparent 60%);
+}
+.ps .alert.--warn{
+  border-color: color-mix(in oklab, #ff9d3c, transparent 55%);
+}
+.ps .alert.--danger{
+  border-color: color-mix(in oklab, var(--danger, #ff5d5d), transparent 55%);
+}
+
+/* Contenedor fijo del Alert flotante */
+.ps.alert-float {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;             /* no bloquea la página */
+  max-width: min(420px, 92vw);
+}
+.ps.alert-float.--tr { top: 14px; right: 14px; }
+.ps.alert-float.--tl { top: 14px; left: 14px; }
+.ps.alert-float.--br { bottom: 14px; right: 14px; }
+.ps.alert-float.--bl { bottom: 14px; left: 14px; }
+
+/* La tarjeta sí acepta clics (cerrar) */
+.ps.alert-float .alert { pointer-events: auto; }
+
+/* Pequeño refuerzo visual cuando flota */
+.ps .alert.is-floating {
+  box-shadow: 0 18px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+  animation: alert-in .18s ease-out both;
+}
+@keyframes alert-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .ps .alert.is-floating { animation: none; }
+}
+
+/* =========================
+   MODAL (overlay) — .ps
+   ========================= */
+.ps .modal-backdrop{
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(2px);
+}
+
+.ps .modal-card{
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center; padding: 16px;
+}
+
+.ps .modal-panel{
+  width: min(720px, 96vw);
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 16px;
+  animation: modal-in .18s ease-out both;
+}
+
+@keyframes modal-in{
+  from{ opacity:0; transform: translateY(6px) scale(.98); }
+  to  { opacity:1; transform: translateY(0)   scale(1); }
+}
+
+.ps .modal-head{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  margin-bottom:10px;
+}
+.ps .modal-title{ font-size:20px; font-weight:900; letter-spacing:-.01em; margin:0; }
+.ps .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+
+.ps .modal-close{
+  inline-size:32px; block-size:32px; border-radius:10px;
+  display:inline-grid; place-items:center;
+  border: var(--border);
+  background: color-mix(in oklab, var(--panel), #fff 2%);
+}
+.ps .modal-close:hover{ background: color-mix(in oklab, var(--panel), #fff 5%); }
+
+/* Botón "Nuevo" estilizado */
+.btn.btn-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 14px;
+  border-radius: calc(var(--radius,12px) + 6px);
+  font-weight: 700;
+  letter-spacing: .01em;
+  position: relative;
+  overflow: hidden; /* para el glow */
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--primary,#6aa2ff), #000 70%);
+}
+
+/* Glowing edge sutil */
+.btn.btn-new::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120px 120px at var(--mx,50%) var(--my,50%),
+      color-mix(in oklab, var(--primary,#6aa2ff), #fff 10%) 0%,
+      transparent 60%);
+  opacity: .0;
+  transition: opacity .25s ease;
+}
+.btn.btn-new:hover::after { opacity: .22; }
+.btn.btn-new:active::after { opacity: .30; }
+
+/* Icono */
+.btn.btn-new .btn-ico {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--panel,#0f1621), var(--primary,#6aa2ff) 30%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary,#6aa2ff), #000 40%);
+}
+
+/* Etiqueta */
+.btn.btn-new .btn-label {
+  transform: translateY(.5px);
+}
+
+/* Atajo visual */
+.kbd {
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--panel,#0f1621), #fff 6%);
+  border: 1px solid color-mix(in oklab, var(--border,#243145), #fff 5%);
+  box-shadow: 0 1px 0 rgba(0,0,0,.25);
+  opacity: .85;
+}
+
+/* Pequeño “lift” al pasar el mouse */
+@media (hover:hover) {
+  .btn.btn-new:hover { transform: translateY(-1px); }
+}
+
+/* Respeto accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn-new,
+  .btn.btn-new::after { transition: none; }
+}
+
+/* Efecto de parallax del glow: opcional */
+.btn.btn-new:hover { --mx: 50%; --my: 50%; }
+.btn.btn-new {
+  --mx: 50%; --my: 50%;
+}
+.btn.btn-new.add-mouse-glow { /* si quieres activarlo dinámicamente */
+  cursor: pointer;
+}
+
+/* ===============================
+   MODAL — backdrop y card centrada
+   =============================== */
+.modal-backdrop{
+  position: fixed; inset: 0; z-index: 9998;
+  display: grid; place-items: center;         /* ← centra SIEMPRE */
+  background: color-mix(in oklab, #000, transparent 48%);
+  backdrop-filter: blur(3px);
+}
+
+/* Card base */
+.itemdlg-v2{
+  justify-self: center;        /* refuerzo de centrado */
+  align-self: center;
+  margin: 0 auto;
+  position: relative;
+
+  width: min(560px, 92vw);      /* compacto por defecto */
+  max-height: min(82vh, 680px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+
+  background: color-mix(in oklab, var(--panel,#0f1621), #fff 2%);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), var(--shadow-1, 0 12px 30px rgba(0,0,0,.35));
+  padding: 20px 20px 14px;
+  overflow: hidden;
+}
+
+/* Variante más grande, si alguna vez la necesitas */
+.itemdlg-v2.--wide{
+  width: min(740px, 92vw);
+  max-height: min(86vh, 820px);
+  padding: 22px 22px 16px;
+}
+
+/* Head */
+.itemdlg-v2 .dlg-head{ padding-right:36px; }
+.itemdlg-v2 .dlg-title{ font-size: clamp(26px, 4.2vw, 32px); font-weight:900; letter-spacing:-.02em; margin:0; }
+.itemdlg-v2 .dlg-rule{
+  height:1px;
+  background: color-mix(in oklab, #7c84ff, #000 55%);
+  margin: 6px 0 6px;
+  opacity:.7;
+}
+
+/* Botón cerrar (X) */
+.itemdlg-v2 .dlg-x{
+  position:absolute; top:12px; right:12px;
+  inline-size:32px; block-size:32px; border-radius:10px;
+  display:inline-grid; place-items:center;
+  border:1px solid rgba(255,255,255,.12);
+  background: color-mix(in oklab, var(--panel,#0f1621), #fff 2%);
+  color:#b9c0d0;
+}
+.itemdlg-v2 .dlg-x:hover{ background: color-mix(in oklab, var(--panel), #fff 5%); }
+
+/* Body desplazable si hace falta */
+.itemdlg-v2 .dlg-body{
+  overflow: auto;
+  display:grid; gap:14px;
+  padding-top:6px; padding-bottom:10px;
+}
+
+/* Campos */
+.itemdlg-v2 .field{ display:grid; gap:6px; }
+.itemdlg-v2 .label{ font-size:13px; color: var(--muted,#9aa3b2); }
+.itemdlg-v2 .input{
+  height:44px; border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.05);
+  color: var(--text,#eef1f7); padding:10px 12px;
+  width: 100%; box-sizing: border-box;
+}
+.itemdlg-v2 .input:focus{
+  border-color: rgba(106,162,255,.55);
+  box-shadow: 0 0 0 3px rgba(106,162,255,.28);
+}
+
+/* ===============================
+   SKU / CodeInput
+   =============================== */
+
+/* Centrar bloque de SKU + su título y hint */
+.itemdlg-v2 .field.--center{
+  align-items: center;
+  text-align: center;
+}
+.itemdlg-v2 .field.--center .label,
+.itemdlg-v2 .field.--center .hint{ text-align:center; }
+
+/* Contenedor de celdas — centrado, con separación */
+.itemdlg-v2 .sku-box{
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap: 12px;                          /* separación entre cajas */
+  padding:6px;
+  border-radius:12px;
+}
+
+/* Celdas del CodeInput — DELGADAS por defecto (40px) */
+.itemdlg-v2 .sku-box input,
+.itemdlg-v2 .sku-box .input{
+  margin: 0px 2px 0px 2px;
+  width: 40px !important;             /* delgado */
+  height: 52px;
+  flex: 0 0 40px !important;
+  text-align:center;
+  font: 800 18px/1 Inter, ui-sans-serif, system-ui;
+  border-radius:12px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.14);
+  color: var(--text,#eef1f7);
+  padding: 0; box-sizing: border-box;
+}
+.itemdlg-v2 .sku-box input:focus,
+.itemdlg-v2 .sku-box .input:focus{
+  border-color: rgba(106,162,255,.55);
+  box-shadow: 0 0 0 3px rgba(106,162,255,.28);
+}
+
+/* Si en algún momento quieres celdas más grandes, añade .sku-box.--wide */
+.itemdlg-v2 .sku-box.--wide input,
+.itemdlg-v2 .sku-box.--wide .input{
+  width: 48px !important;
+  height: 56px;
+  flex: 0 0 48px !important;
+}
+
+/* Pista bajo el SKU */
+.itemdlg-v2 .hint{
+  font-size:12px; color: var(--muted,#9aa3b2);
+  margin-top:2px;
+}
+
+/* Footer y botones */
+.itemdlg-v2 .dlg-actions{
+  margin-top:8px;
+  display:flex; gap:12px; justify-content:flex-end; align-items:center;
+}
+.btn.btn-ghost{
+  height:44px; padding:0 16px; border-radius:12px;
+  background: transparent; color: var(--text,#eef1f7);
+  border:1px solid rgba(255,255,255,.16);
+}
+.btn.btn-ghost:hover{ border-color: rgba(106,162,255,.55); }
+
+.btn.btn-primary-gradient{
+  display:inline-flex; align-items:center; gap:8px;
+  height:44px; padding:0 16px; border-radius:12px;
+  font-weight:800; color:#fff; border:none; cursor:pointer;
+  background: linear-gradient(180deg, #6b6bff 0%, #4f4fd6 100%);
+  box-shadow: 0 12px 28px rgba(91,91,214,.35);
+}
+.btn.btn-primary-gradient .btn-ico{
+  inline-size:24px; block-size:24px; border-radius:999px;
+  display:inline-grid; place-items:center;
+  background: color-mix(in oklab, #6b6bff, #000 30%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #6b6bff, #000 40%);
+}
+
+.itemdlg-v2 .dlg-tips{
+  margin-top:6px; font-size:12px; color: var(--muted,#9aa3b2);
+  text-align: right;
+}
+
+/* Responsive: aún más compacto en móviles */
+@media (max-width: 520px){
+  .itemdlg-v2{ width: min(500px, 94vw); }
+  .itemdlg-v2 .sku-box input,
+  .itemdlg-v2 .sku-box .input{
+    width: 36px !important;
+    height: 48px;
+    flex: 0 0 36px !important;
+  }
+}
+
+/* Select oscuro usado en el modal de ítems */
+.input-select {
+  background-color: rgba(15, 23, 42, 0.98);
+  color: #e5e7eb;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+}
+
+/* Opciones del desplegable */
+.input-select option {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+/* Estado focus */
+.input-select:focus {
+  outline: none;
+  border-color: rgba(96, 165, 250, 0.95);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
+}

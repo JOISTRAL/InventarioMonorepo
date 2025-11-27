@@ -1,0 +1,14 @@
+{
+  "name": "inventario-monorepo",
+  "private": true,
+  "scripts": {
+    "db:up": "docker compose -f infra/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml down -v",
+    "dev": "concurrently -n api,desktop \"pnpm --filter api start:dev\" \"pnpm --filter desktop dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "cross-env": "^7.0.3",
+    "wait-on": "^8.0.0"
+  }
+}

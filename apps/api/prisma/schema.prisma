@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // "file:./inventario.db"
+}
+
+/* =========================
+   Usuarios
+   ========================= */
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  role         Role
+  name         String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  itemsEncargados Item[] @relation("ItemEncargado")
+
+  // relaciones inversas (opcionales)
+  movements Movement[]
+  auditLogs AuditLog[]
+}
+
+/* =========================
+   Ubicaciones (ADMIN-only)
+   ========================= */
+model Location {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items     Item[]
+}
+
+/* =========================
+   Ítems
+   - barcode EAN-13 autogenerado (único)
+   - locationId obligatorio
+   - hasStock: true => movimientos; false => unidad única con inUse
+   ========================= */
+model Item {
+  id          String    @id @default(cuid())
+  name        String
+  barcode     String    @unique
+  hasStock    Boolean   @default(false)
+  quantity    Int       @default(1)         // si hasStock=false, mantenerlo en 1 por lógica
+  inUse       Boolean?                      // solo cuando hasStock=false
+  locationId  String
+  location    Location  @relation(fields: [locationId], references: [id])
+
+  status    ItemStatus @default(LIBRE)
+
+  encargadoId String?  // puede ser null si aún no tiene encargado
+  encargado   User?    @relation("ItemEncargado", fields: [encargadoId], references: [id])
+
+  createdById String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  movements   Movement[]
+  deleteReqs  DeletionRequest[]
+}
+
+/* =========================
+   Movimientos (solo si hasStock=true)
+   ========================= */
+model Movement {
+  id          String    @id @default(cuid())
+
+  item        Item?     @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  itemId      String?
+  // snapshots opcionales
+  itemName    String?
+  itemBarcode String?
+
+  type        MoveType
+  qty         Int
+  note        String?
+
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId      String?
+
+  createdAt   DateTime  @default(now())
+
+  @@index([itemId, createdAt])
+  @@index([userId, createdAt])
+}
+
+/* =========================
+   Solicitudes de eliminación (operador -> admin)
+   ========================= */
+model DeletionRequest {
+  id          String          @id @default(cuid())
+
+  item        Item?           @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  itemId      String?
+
+  requestedBy String
+  reason      String?
+  status      DeletionStatus  @default(PENDING)
+  decidedBy   String?
+  decidedAt   DateTime?
+  createdAt   DateTime        @default(now())
+
+  @@index([status, createdAt])
+}
+
+/* =========================
+   Auditoría
+   ========================= */
+model AuditLog {
+  id        String   @id @default(cuid())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId    String?
+
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  ip        String?
+  device    String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId, createdAt])
+  @@index([createdAt])
+}
+
+/* =========================
+   Enums
+   ========================= */
+enum Role {
+  ADMIN
+  OPERADOR
+}
+
+enum MoveType {
+  IN
+  OUT
+  ADJUST
+  DELETE_ITEM
+}
+
+enum DeletionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ItemStatus {
+  LIBRE
+  EN_USO
+  REPARACION
+  BAJA
+}

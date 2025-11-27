@@ -1,0 +1,78 @@
+{
+  "extends": [
+    "development"
+  ],
+  "hints": {
+    "no-inline-styles": "off",
+    "axe/forms": [
+      "default",
+      {
+        "select-name": "off",
+        "label": "off"
+      }
+    ],
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "backdrop-filter",
+          "scrollbar-width",
+          "scrollbar-width: thin",
+          "border-color: color-mix(in oklab, var(--ok), transparent 60%)",
+          "border-color: color-mix(in oklab, var(--warning), transparent 60%)",
+          "scrollbar-color",
+          "border-color: color-mix(in oklab, var(--danger), transparent 60%)",
+          "border-color: color-mix(in oklab, var(--primary), transparent 35%)",
+          "border-color: color-mix(in oklab, var(--ok), transparent 35%)",
+          "border-color: color-mix(in oklab, #ff9d3c, transparent 35%)",
+          "border-color: color-mix(in oklab, #9aa3b2, transparent 45%)",
+          "border: 1px solid color-mix(in oklab, var(--danger), #000 20%)",
+          "border-color: color-mix(in oklab, var(--c), #000 16%)",
+          "border-color: color-mix(in oklab, var(--ok), #000 16%)",
+          "border-color: color-mix(in oklab, var(--info), #000 16%)",
+          "border-color: color-mix(in oklab, var(--warning), #000 16%)",
+          "border-color: color-mix(in oklab, var(--danger), #000 16%)",
+          "border-color: color-mix(in oklab, var(--primary), transparent 72%)",
+          "border-color: color-mix(in oklab, var(--ok), transparent 72%)",
+          "user-select",
+          "border-color: color-mix(in oklab, var(--panel), #fff 6%)",
+          "border-color: color-mix(in oklab, var(--panel), #000 6%)",
+          "border-color: color-mix(in oklab, var(--primary), transparent 60%)",
+          "border-color: color-mix(in oklab, var(--ok), transparent 55%)",
+          "border-color: color-mix(in oklab, var(--warning), transparent 55%)",
+          "border-color: color-mix(in oklab, var(--danger), transparent 55%)",
+          "-webkit-overflow-scrolling"
+        ]
+      }
+    ],
+    "axe/aria": [
+      "default",
+      {
+        "aria-valid-attr-value": "off",
+        "aria-roles": "off"
+      }
+    ],
+    "axe/name-role-value": [
+      "default",
+      {
+        "button-name": "off"
+      }
+    ],
+    "typescript-config/consistent-casing": "off",
+    "typescript-config/is-valid": "off",
+    "apple-touch-icons": "off"
+  },
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not and_chr <= 137",
+    "not and_ff <= 139",
+    "not chrome <= 137",
+    "not edge <= 137",
+    "not firefox <= 139",
+    "not ios_saf <= 18.5",
+    "not opera <= 117",
+    "not safari <= 18.5",
+    "not samsung <= 28"
+  ]
+}
